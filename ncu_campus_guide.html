@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NCU Campus Route Guide</title>
+
+  <style>
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background: linear-gradient(135deg, #0a2342, #0e4d92);
+      color: white;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      text-align: center;
+      padding: 25px;
+      font-size: 32px;
+      font-weight: 600;
+      background: rgba(0,0,0,0.3);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+
+    .container {
+      width: 90%;
+      max-width: 900px;
+      margin: 30px auto;
+      background: rgba(255,255,255,0.12);
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.4);
+    }
+
+    select, button {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      margin-top: 10px;
+      border: none;
+      font-size: 16px;
+    }
+
+    button {
+      background: #ffca28;
+      color: black;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .route-box, .all-route {
+      margin-top: 20px;
+      padding: 20px;
+      background: rgba(0,35,77,0.55);
+      border-radius: 18px;
+    }
+
+    .step-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      gap: 10px;
+    }
+
+    .step-buttons button {
+      flex: 1;
+    }
+  </style>
+
+</head>
+
+<body>
+
+<header>NCU Campus Navigation System</header>
+
+<div class="container">
+
+  <label>Starting Location:</label>
+  <select id="start">
+    <option>Main Gate</option>
+    <option>Library</option>
+  </select>
+
+  <label>Destination:</label>
+  <select id="end">
+    <option>Cafeteria</option>
+    <option>Engineering Lab</option>
+    <option>Student Finance</option>
+    <option>Recruitment & Admissions</option>
+    <option>Chapel</option>
+  </select>
+
+  <button onclick="showRoute()">Show Route</button>
+
+  <div id="routeDisplay" class="route-box"></div>
+
+  <div class="step-buttons">
+    <button onclick="prevStep()">◀ Previous</button>
+    <button onclick="nextStep()">Next ▶</button>
+  </div>
+
+  <button onclick="showAll()" style="margin-top:20px; background:#00e676; color:black; font-weight:700;">
+    Show All Steps
+  </button>
+
+  <div id="allRoute" class="all-route"></div>
+
+</div>
+
+<script>
+  const routes = {
+    "Library-Cafeteria": [
+      "Facing the Library directly, turn right and go up the hill.",
+      "Continue straight, no turn off.",
+      "You will see a big building on your right with guard rails.",
+      "Continue until in front of the building.",
+      "You will see mini bridges going toward it — building has a sign ‘Cafeteria’.",
+      "Enter the building."
+    ],
+
+    "Library-Engineering Lab": [
+      "Facing the Library directly, turn right and go up the hill.",
+      "Continue straight, no turning off.",
+      "You will see a big building on your right with a cafeteria sign.",
+      "Go to the steps going down on the lower level.",
+      "Go down, make a left.",
+      "Go straight — look for the door labeled Engineering Lab."
+    ],
+
+    "Library-Student Finance": [
+      "Facing the Library directly, turn right and go up the hill.",
+      "Continue straight until you see steps on your left.",
+      "Take those steps upward.",
+      "At the top, first door on your left is Student Finance.",
+      "Facing that door, make a right.",
+      "Continue to the second door.",
+      "Door will say Cashier."
+    ],
+
+    "Library-Recruitment & Admissions": [
+      "Facing the Library directly, turn right and go up the hill.",
+      "Continue straight until you see steps on your left.",
+      "Take those steps upward.",
+      "At the top, turn right and go down the corridor.",
+      "Continue to the last door on your left.",
+      "Door will say Recruitment & Admissions."
+    ],
+
+    "Cafeteria-Chapel": [
+      "Stand facing the Cafeteria but oriented toward Library side.",
+      "Make a right turn and go up the hill.",
+      "Continue straight no turning off until you see steps on your left.",
+      "Take those steps and go up.",
+      "At the top, turn right and walk down the corridor.",
+      "Go through first double door.",
+      "Continue to second double door — Chapel entrance."
+    ]
+  };
+
+  let stepIndex = 0;
+  let currentRoute = [];
+
+  function showRoute() {
+    const start = document.getElementById("start").value;
+    const end = document.getElementById("end").value;
+    const key = `${start}-${end}`;
+    currentRoute = routes[key];
+
+    if (!currentRoute) {
+      document.getElementById("routeDisplay").innerText = "No route available yet.";
+      return;
+    }
+
+    stepIndex = 0;
+    updateStep();
+    document.getElementById("allRoute").innerText = "";
+  }
+
+  function updateStep() {
+    document.getElementById("routeDisplay").innerText =
+      `📍 Step ${stepIndex + 1}: ${currentRoute[stepIndex]}`;
+  }
+
+  function nextStep() {
+    if (stepIndex < currentRoute.length - 1) {
+      stepIndex++;
+      updateStep();
+    }
+  }
+
+  function prevStep() {
+    if (stepIndex > 0) {
+      stepIndex--;
+      updateStep();
+    }
+  }
+
+  function showAll() {
+    document.getElementById("allRoute").innerHTML =
+      currentRoute.map((step, i) =>
+        `<div>📍 Step ${i + 1}: ${step}</div><br>`
+      ).join("");
+  }
+</script>
+
+</body>
+</html>
+
